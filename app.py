@@ -451,11 +451,10 @@ with map_col:
         unsafe_allow_html=True,
     )
 
-# --- Editable Provider Table ---
-st.subheader("1. Providers & Fees (editable — add your own offer!)")
-edited_providers = st.data_editor(
+# --- Provider Table ---
+st.subheader("1. Providers & Fees")
+st.dataframe(
     providers_df,
-    num_rows="dynamic",
     use_container_width=True,
     hide_index=True,
     column_config={
@@ -473,7 +472,7 @@ edited_providers = st.data_editor(
     },
 )
 
-clean_providers = edited_providers.dropna(
+clean_providers = providers_df.dropna(
     subset=["Provider", "Markup_ore_excl_VAT", "Monthly_fee_kr_incl_VAT"]
 )
 
