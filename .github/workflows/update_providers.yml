@@ -1,0 +1,43 @@
+name: Update Electricity Providers
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-providers:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests pandas
+
+      - name: Update providers.csv
+        env:
+          PROVIDER_API_KEY: ${{ secrets.PROVIDER_API_KEY }}
+          PROVIDER_API_URL: ${{ vars.PROVIDER_API_URL }}
+        run: python update_providers.py
+
+      - name: Commit and push updated providers.csv
+        run: |
+          if git diff --quiet providers.csv; then
+            echo "No changes to providers.csv."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add providers.csv
+          git commit -m "chore: update electricity provider fees"
+          git push origin HEAD:main
