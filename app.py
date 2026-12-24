@@ -452,7 +452,7 @@ with map_col:
     )
 
 # --- Provider Table ---
-st.subheader("1. Providers & Fees")
+st.subheader("Providers & Fees")
 st.dataframe(
     providers_df,
     use_container_width=True,
